@@ -1,0 +1,9 @@
+node_modules/
+.env
+npm-debug.log*
+uploads/profile_photos/*
+uploads/certificates/*
+uploads/session_files/*
+!uploads/profile_photos/.gitkeep
+!uploads/certificates/.gitkeep
+!uploads/session_files/.gitkeep

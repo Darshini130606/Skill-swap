@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillSwap</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#home"><span></span>SkillSwap</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#dashboard" data-auth>Dashboard</a>
+      <a href="#admin" data-admin>Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="user-chip" data-auth data-user-label></span>
+      <button class="ghost" data-open="loginModal" data-public>Login</button>
+      <button data-open="registerModal" data-public>Register</button>
+      <button class="ghost" id="logout" data-auth>Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Peer-to-peer learning without payments</p>
+        <h1>SkillSwap</h1>
+        <p>Trade what you know for what you want to learn through verified mentors, smart matching, scheduled sessions, real-time chat, XP, badges, and certificates.</p>
+        <div class="hero-actions">
+          <button data-open="registerModal" data-public>Start Swapping</button>
+          <button class="ghost" data-open="loginModal" data-public>Open Dashboard</button>
+          <a class="button-link" href="#dashboard" data-auth>Open Dashboard</a>
+        </div>
+      </div>
+      <div class="hero-panel glass">
+        <div class="match-card">
+          <strong>Best Match</strong>
+          <span>Web Development for Graphic Design</span>
+          <div class="score"><i style="width:94%"></i></div>
+          <small>94% compatibility</small>
+        </div>
+        <div class="orbit-chart" aria-label="SkillSwap activity chart">
+          <span style="--v:94">Match</span>
+          <span style="--v:78">Sessions</span>
+          <span style="--v:88">XP</span>
+          <span style="--v:92">Reviews</span>
+          <span style="--v:84">Skills</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article><b data-count="1200">0</b><span>Skill exchanges</span></article>
+      <article><b data-count="340">0</b><span>Verified mentors</span></article>
+      <article><b data-count="82">0</b><span>Popular skills</span></article>
+      <article><b data-count="96">0</b><span>Success rate</span></article>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-head"><h2>Popular Skills</h2><button id="refreshSkills" class="ghost">Refresh</button></div>
+      <div id="skillsGrid" class="grid"></div>
+    </section>
+
+    <section id="mentors" class="section band">
+      <div class="section-head"><h2>Top Mentors</h2><span>Rated by completed sessions</span></div>
+      <div id="mentorsGrid" class="grid"></div>
+    </section>
+
+    <section class="section split">
+      <div>
+        <h2>How SkillSwap Works</h2>
+        <div class="steps">
+          <article><b>1</b><span>Create a pending account and get admin approval.</span></article>
+          <article><b>2</b><span>Add skills you offer and skills you want.</span></article>
+          <article><b>3</b><span>Accept a smart match, chat, schedule, complete, and review.</span></article>
+        </div>
+      </div>
+      <div class="glass story">
+        <h3>Success Story</h3>
+        <p>Diya traded brand design coaching for web development mentorship, completed a session, earned XP, and kept her progress visible in one dashboard.</p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="app-shell" data-auth>
+      <aside>
+        <button data-tab="overview" class="active">Overview</button>
+        <button data-tab="profile">Profile</button>
+        <button data-tab="skillsPanel">Skills</button>
+        <button data-tab="matches">Matches</button>
+        <button data-tab="exchanges">Exchanges</button>
+        <button data-tab="sessions">Sessions</button>
+        <button data-tab="chat">Chat</button>
+        <button data-tab="reviews">Reviews</button>
+      </aside>
+      <div class="workspace">
+        <section data-panel="overview" class="panel active">
+          <div class="section-head"><h2>User Dashboard</h2><button id="loadDashboard">Load</button></div>
+          <div id="dashCards" class="metric-grid"></div>
+          <div id="userChart" class="mini-chart"></div>
+          <div id="notifications" class="list"></div>
+        </section>
+
+        <section data-panel="profile" class="panel">
+          <h2>Profile</h2>
+          <form id="profileForm" class="form">
+            <input name="full_name" placeholder="Full name">
+            <textarea name="bio" placeholder="Bio"></textarea>
+            <input name="department" placeholder="Department">
+            <input name="college" placeholder="College">
+            <select name="experience_level"><option>beginner</option><option>intermediate</option><option>advanced</option><option>expert</option></select>
+            <input name="linkedin_url" placeholder="LinkedIn URL">
+            <input name="github_url" placeholder="GitHub URL">
+            <input name="portfolio_url" placeholder="Portfolio URL">
+            <input type="file" name="profile_photo" accept="image/png,image/jpeg,image/webp">
+            <input type="file" name="certificate" accept="application/pdf,image/png,image/jpeg,image/webp" multiple>
+            <button>Save Profile</button>
+          </form>
+        </section>
+
+        <section data-panel="skillsPanel" class="panel">
+          <div class="two-col">
+            <form id="addSkillForm" class="form">
+              <h2>Add Skill</h2>
+              <select id="skillSelect" name="skill_id"></select>
+              <select name="type"><option value="offered">Offered</option><option value="wanted">Wanted</option></select>
+              <select name="level"><option>beginner</option><option>intermediate</option><option>advanced</option><option>expert</option></select>
+              <input name="experience" placeholder="Experience">
+              <button>Add to Profile</button>
+            </form>
+            <form id="createSkillForm" class="form">
+              <h2>Create Skill</h2>
+              <input name="name" placeholder="Skill name" required>
+              <input name="category" placeholder="Category" required>
+              <select name="level"><option>beginner</option><option>intermediate</option><option>advanced</option><option>expert</option></select>
+              <input name="experience" placeholder="Experience">
+              <textarea name="description" placeholder="Description"></textarea>
+              <button>Create Skill</button>
+            </form>
+          </div>
+          <div id="mySkills" class="list"></div>
+        </section>
+
+        <section data-panel="matches" class="panel">
+          <div class="section-head"><h2>Match Suggestions</h2><button id="loadMatches">Find Matches</button></div>
+          <div id="matchesList" class="list"></div>
+        </section>
+
+        <section data-panel="exchanges" class="panel">
+          <div class="section-head"><h2>Exchange History</h2><button id="loadExchanges">Load</button></div>
+          <div id="exchangeList" class="table"></div>
+        </section>
+
+        <section data-panel="sessions" class="panel">
+          <div class="section-head"><h2>Sessions</h2><button id="loadSessions">Load</button></div>
+          <form id="scheduleForm" class="inline-form">
+            <input name="exchange_id" placeholder="Exchange ID" required>
+            <input name="session_date" type="date" required>
+            <input name="session_time" type="time" required>
+            <input name="duration_minutes" type="number" min="15" step="15" placeholder="Minutes" value="60">
+            <input name="meeting_link" placeholder="Meeting link">
+            <input name="notes" placeholder="Notes">
+            <button>Schedule</button>
+          </form>
+          <div id="sessionList" class="table"></div>
+        </section>
+
+        <section data-panel="chat" class="panel">
+          <div class="section-head">
+            <h2>Chat</h2>
+            <div class="chat-tools"><input id="chatExchangeId" placeholder="Exchange ID" value="1"><button id="loadChat">Load</button></div>
+          </div>
+          <div id="chatLog" class="chat-log"></div>
+          <form id="chatForm" class="chat-form">
+            <input name="exchangeId" placeholder="Exchange ID" value="1">
+            <input name="receiverId" placeholder="Receiver ID" required>
+            <input name="body" placeholder="Message" required>
+            <button>Send</button>
+          </form>
+        </section>
+
+        <section data-panel="reviews" class="panel">
+          <h2>Reviews</h2>
+          <form id="reviewForm" class="inline-form">
+            <input name="session_id" placeholder="Session ID" required>
+            <input name="reviewee_id" placeholder="Reviewee ID" required>
+            <select name="rating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select>
+            <input name="comment" placeholder="Feedback">
+            <button>Submit Review</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="admin" class="section" data-admin>
+      <div class="section-head"><h2>Admin Dashboard</h2><button id="loadAdmin">Load Admin Analytics</button></div>
+      <div id="adminCards" class="metric-grid"></div>
+      <div id="adminChart" class="mini-chart"></div>
+      <div id="pendingUsers" class="table"></div>
+    </section>
+
+    <section class="section faq-contact">
+      <div>
+        <h2>FAQ</h2>
+        <details open><summary>How are matches calculated?</summary><p>SkillSwap compares offered and wanted skills, categories, college context, and experience level.</p></details>
+        <details><summary>Who can approve accounts?</summary><p>Only active admins can access user approval and platform analytics.</p></details>
+      </div>
+      <div class="glass story">
+        <h3>Local Credentials</h3>
+        <p>Seed users are available after importing the database. Admin, mentor, and learner accounts use the password <strong>password</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="loginModal">
+  <form id="loginForm" class="form modal">
+    <h2>Login</h2>
+
+    <input name="email"
+           placeholder="Email"
+           value="">
+
+    <input name="password"
+           type="password"
+           placeholder="Password"
+           value="">
+
+    <button>Login</button>
+    <button type="button" class="ghost" data-close>Close</button>
+  </form>
+  </dialog>
+  <dialog id="registerModal"><form id="registerForm" class="form modal"><h2>Register</h2><input name="full_name" placeholder="Full name" required><input name="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><select name="role"><option value="learner">Learner</option><option value="mentor">Mentor</option></select><input name="department" placeholder="Department"><input name="college" placeholder="College"><button>Submit for Approval</button><button type="button" class="ghost" data-close>Close</button></form></dialog>
+
+  <footer>SkillSwap SaaS platform - Vanilla JavaScript, Express, MySQL, JWT, Socket.IO</footer>
+  <script src="http://localhost:5066/socket.io/socket.io.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
